@@ -1,9 +1,78 @@
 {
   "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-catalog.v2.schema.json",
   "catalogVersion": 2,
-  "name": "Orca Official Plugins",
-  "owner": "stablyai",
+  "name": "Orca Plugins — Elixir Edition",
+  "owner": "hongsw",
   "plugins": [
+    {
+      "id": "hongsw.elixir",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/hongsw/orca-plugins-elixir.git",
+        "ref": "main",
+        "path": "plugins/elixir"
+      },
+      "description": "Syntax highlighting for Elixir, EEx and HEEx (Phoenix) files, plus starter templates for a module, a GenServer, an ExUnit test and a HEEx component.",
+      "categories": [
+        "languages",
+        "syntax"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "1a0136f6cf783c58960c52c30c7f7380b6da83ff",
+          "contentHash": "ab0c4c9581decba8d941f0ebe6664d6c1f7611a0b830da5f189b384e6ffda142",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Elixir Language",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "Elixir",
+              "detail": ".ex, .exs, mix.lock"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "Embedded Elixir (EEx)",
+              "detail": ".eex, .leex"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "HTML (EEx/HEEx)",
+              "detail": ".heex, .html.eex, .html.leex"
+            },
+            {
+              "kind": "newFiles",
+              "name": "New Elixir module",
+              "detail": ".ex"
+            },
+            {
+              "kind": "newFiles",
+              "name": "New Elixir GenServer",
+              "detail": ".ex"
+            },
+            {
+              "kind": "newFiles",
+              "name": "New ExUnit test",
+              "detail": ".exs"
+            },
+            {
+              "kind": "newFiles",
+              "name": "New HEEx template",
+              "detail": ".heex"
+            }
+          ],
+          "fileTypes": [
+            "ex",
+            "exs",
+            "eex",
+            "leex",
+            "heex"
+          ],
+          "license": "MIT"
+        }
+      ]
+    },
     {
       "id": "stablyai.orca-midnight-theme",
       "source": {
