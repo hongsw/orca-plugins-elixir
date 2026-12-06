@@ -17,6 +17,9 @@ const UPSTREAM_URL = 'https://github.com/stablyai/orca-plugins.git'
 // upstream's URL, and adds its own plugins under the fork's URL so Orca installs them from here.
 const REPOSITORY_URL = 'https://github.com/hongsw/orca-plugins-elixir.git'
 const REPOSITORY_URLS = [UPSTREAM_URL, REPOSITORY_URL]
+// Why skip them: Orca refuses a whole non-official catalog that lists the reserved `stablyai`
+// publisher, so upstream's plugins stay in plugins/ (for clean merges) but out of this catalog.
+const RESERVED_PUBLISHERS = ['stablyai']
 
 const orcaDir = process.env.ORCA_DIR
 if (!orcaDir) {
@@ -67,7 +70,16 @@ for (const entry of catalog.plugins.filter(isHere)) {
   }
 }
 
-for (const sourcePath of dirs) {
+const isUpstreamOnly = (sourcePath) => {
+  const manifest = path.join(CATALOG_ROOT, sourcePath, 'orca-plugin.json')
+  return (
+    existsSync(manifest) &&
+    RESERVED_PUBLISHERS.includes(JSON.parse(readFileSync(manifest, 'utf8')).publisher) &&
+    !catalog.plugins.some((listed) => isHere(listed) && listed.source.path === sourcePath)
+  )
+}
+
+for (const sourcePath of dirs.filter((dir) => !isUpstreamOnly(dir))) {
   const entry = catalog.plugins.find((listed) => isHere(listed) && listed.source.path === sourcePath)
   if (!entry) {
     errors.push(

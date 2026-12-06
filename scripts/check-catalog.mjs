@@ -125,7 +125,10 @@ const walk = (dir) =>
       : [path.relative(CATALOG_ROOT, file).split(path.sep).join('/')]
   })
 for (const file of walk(ASSETS)) {
-  if (file !== 'assets/.gitkeep' && !referenced.has(file)) {
+  // Why skip `orca-` folders: they hold upstream's official listing images. This fork (the
+  // Elixir edition) keeps them for clean merges but cannot list those reserved plugins.
+  const upstreamOnly = file.split('/')[1]?.startsWith('orca-')
+  if (file !== 'assets/.gitkeep' && !upstreamOnly && !referenced.has(file)) {
     errors.push(`${file}: not referenced by any release in orca-catalog.json`)
   }
 }
