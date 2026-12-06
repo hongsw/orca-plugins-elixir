@@ -11,6 +11,19 @@ unchanged, so upstream changes merge cleanly.
 | --- | --- | --- |
 | Elixir Language (`hongsw.elixir`) | `plugins/elixir` | Highlighting for `.ex`, `.exs`, `mix.lock`, `.eex`, `.leex`, `.heex`, `.html.eex`; New module, GenServer, ExUnit test and HEEx template entries |
 
+### Standalone repository
+
+Elixir Language is also published on its own at
+[hongsw/orca-elixir](https://github.com/hongsw/orca-elixir), which is listed in Orca's community
+plugin directory. New releases are made there first. To install it from that repository:
+
+```sh
+orca plugin install hongsw/orca-elixir
+```
+
+Both sources ship the plugin as `hongsw.elixir`, so Orca keeps one of them installed at a time:
+uninstall the copy from this catalog (`orca plugin uninstall hongsw.elixir`) before switching.
+
 ### Screenshots
 
 Elixir Language 1.0.0 installed in Orca, with the default dark theme:
