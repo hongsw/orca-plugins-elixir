@@ -11,6 +11,16 @@ unchanged, so upstream changes merge cleanly.
 | --- | --- | --- |
 | Elixir Language (`hongsw.elixir`) | `plugins/elixir` | Highlighting for `.ex`, `.exs`, `mix.lock`, `.eex`, `.leex`, `.heex`, `.html.eex`; New module, GenServer, ExUnit test and HEEx template entries |
 
+### Screenshots
+
+Elixir Language 1.0.0 installed in Orca, with the default dark theme:
+
+| `.ex` (GenServer) | `.exs` (ExUnit test) |
+| --- | --- |
+| ![counter.ex highlighted in Orca](assets/hongsw-elixir/counter-ex.png) | ![example_test.exs highlighted in Orca](assets/hongsw-elixir/example_test-exs.png) |
+| `.ex` (`~H` sigil) | `.heex` (Phoenix template) |
+| ![greeting.ex highlighted in Orca](assets/hongsw-elixir/greeting-ex.png) | ![greeting.html.heex highlighted in Orca](assets/hongsw-elixir/greeting-html-heex.png) |
+
 Erlang (`plugins/erlang`) and Gleam (`plugins/gleam`), the other BEAM languages, come from
 upstream's official catalog.
 
