@@ -12,7 +12,11 @@ import { orcaScript } from './orca-script.mjs'
 const CATALOG_ROOT = path.resolve(import.meta.dirname, '..')
 const CATALOG = path.join(CATALOG_ROOT, 'orca-catalog.json')
 const PLUGINS = 'plugins'
-const REPOSITORY_URL = 'https://github.com/stablyai/orca-plugins.git'
+const UPSTREAM_URL = 'https://github.com/stablyai/orca-plugins.git'
+// Why two: this fork (the Elixir edition) keeps upstream's official plugins, listed under
+// upstream's URL, and adds its own plugins under the fork's URL so Orca installs them from here.
+const REPOSITORY_URL = 'https://github.com/hongsw/orca-plugins-elixir.git'
+const REPOSITORY_URLS = [UPSTREAM_URL, REPOSITORY_URL]
 
 const orcaDir = process.env.ORCA_DIR
 if (!orcaDir) {
@@ -56,7 +60,7 @@ const dirs = existsSync(path.join(CATALOG_ROOT, PLUGINS))
       .filter((entry) => entry.isDirectory())
       .map((entry) => `${PLUGINS}/${entry.name}`)
   : []
-const isHere = (entry) => entry.source?.url === REPOSITORY_URL && entry.source?.path
+const isHere = (entry) => REPOSITORY_URLS.includes(entry.source?.url) && entry.source?.path
 for (const entry of catalog.plugins.filter(isHere)) {
   if (!dirs.includes(entry.source.path)) {
     errors.push(`${entry.id}: source.path ${entry.source.path} is not a directory under ${PLUGINS}/`)

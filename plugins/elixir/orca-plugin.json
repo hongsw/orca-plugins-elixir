@@ -1,0 +1,70 @@
+{
+  "manifestVersion": 2,
+  "id": "elixir",
+  "publisher": "hongsw",
+  "name": "Elixir Language",
+  "version": "1.0.0",
+  "execution": "data",
+  "description": "Syntax highlighting for Elixir, EEx and HEEx (Phoenix) files, plus starter templates for a module, a GenServer, an ExUnit test and a HEEx component.",
+  "license": "MIT",
+  "repository": "https://github.com/hongsw/orca-plugins-elixir/tree/main/plugins/elixir",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "contributes": {
+    "syntaxes": [
+      {
+        "id": "elixir",
+        "title": "Elixir",
+        "scopeName": "source.elixir",
+        "path": "syntaxes/elixir.tmLanguage.json",
+        "configuration": "syntaxes/elixir-language-configuration.json",
+        "extensions": [".ex", ".exs"],
+        "filenames": ["mix.lock"]
+      },
+      {
+        "id": "eex",
+        "title": "Embedded Elixir (EEx)",
+        "scopeName": "text.elixir",
+        "path": "syntaxes/eex.tmLanguage.json",
+        "configuration": "syntaxes/eex-language-configuration.json",
+        "extensions": [".eex", ".leex"]
+      },
+      {
+        "id": "heex",
+        "title": "HTML (EEx/HEEx)",
+        "scopeName": "text.html.elixir",
+        "path": "syntaxes/html-eex.tmLanguage.json",
+        "configuration": "syntaxes/eex-language-configuration.json",
+        "extensions": [".heex", ".html.eex", ".html.leex"]
+      }
+    ],
+    "newFiles": [
+      {
+        "id": "module",
+        "title": "New Elixir module",
+        "extension": ".ex",
+        "template": "templates/module.ex"
+      },
+      {
+        "id": "genserver",
+        "title": "New Elixir GenServer",
+        "extension": ".ex",
+        "template": "templates/genserver.ex"
+      },
+      {
+        "id": "exunit-test",
+        "title": "New ExUnit test",
+        "extension": ".exs",
+        "template": "templates/test.exs"
+      },
+      {
+        "id": "heex-component",
+        "title": "New HEEx template",
+        "extension": ".heex",
+        "template": "templates/component.heex"
+      }
+    ]
+  },
+  "capabilities": []
+}

@@ -1,4 +1,41 @@
-# Orca plugins
+# Orca plugins — Elixir edition
+
+This is the **Elixir edition** of the [Orca](https://github.com/stablyai/orca) plugin catalog: a
+fork of [stablyai/orca-plugins](https://github.com/stablyai/orca-plugins) that adds plugins for
+Elixir, Phoenix and the BEAM, published under `hongsw`. Everything upstream ships is kept
+unchanged, so upstream changes merge cleanly.
+
+## Elixir plugins
+
+| Plugin | Directory | What it adds |
+| --- | --- | --- |
+| Elixir Language (`hongsw.elixir`) | `plugins/elixir` | Highlighting for `.ex`, `.exs`, `mix.lock`, `.eex`, `.leex`, `.heex`, `.html.eex`; New module, GenServer, ExUnit test and HEEx template entries |
+
+Erlang (`plugins/erlang`) and Gleam (`plugins/gleam`), the other BEAM languages, come from
+upstream's official catalog.
+
+### Add this catalog to Orca
+
+1. In Orca, open **Settings → Plugins → ⋯ → Catalog sources…**.
+2. Add the Git URL `https://github.com/hongsw/orca-plugins-elixir.git` with ref `main`.
+3. Find **Elixir Language** in Settings → Plugins and install it. It is a `data` plugin (no code
+   runs), so it installs in one click. It needs Orca 1.4.246 or later.
+
+Orca refuses to install bytes that differ from the release pinned in `orca-catalog.json`, so
+every install matches a reviewed commit of this repository. The upstream `stablyai` plugins are
+still listed here for easy merging, but Orca installs plugins under the reserved `stablyai`
+publisher only from Orca's official catalog; install those from there.
+
+### Releasing an Elixir plugin
+
+The workflow is upstream's (see [CONTRIBUTING.md](CONTRIBUTING.md)), with this fork's URL:
+plugins in `plugins/` whose catalog `source.url` is
+`https://github.com/hongsw/orca-plugins-elixir.git` are released from this repository.
+`scripts/release-entry.mjs` accepts both that URL and upstream's.
+
+---
+
+## Upstream: Orca plugins
 
 The official plugin catalog for [Orca](https://github.com/stablyai/orca), and the source of the
 official plugins. Orca reads the catalog to show the plugins you can install from Settings →
