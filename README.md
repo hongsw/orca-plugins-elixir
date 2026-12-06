@@ -16,22 +16,39 @@ upstream's official catalog.
 
 ### Add this catalog to Orca
 
-1. In Orca, open **Settings → Plugins → ⋯ → Catalog sources…**.
+In the app:
+
+1. Open **Settings → Plugins → ⋯ → Catalog sources…**.
 2. Add the Git URL `https://github.com/hongsw/orca-plugins-elixir.git` with ref `main`.
 3. Find **Elixir Language** in Settings → Plugins and install it. It is a `data` plugin (no code
    runs), so it installs in one click. It needs Orca 1.4.246 or later.
 
+From a terminal, with the `orca` CLI:
+
+```sh
+orca plugin catalog add https://github.com/hongsw/orca-plugins-elixir.git
+# Orca prints an approval fingerprint for this catalog; re-run with it:
+orca plugin catalog add https://github.com/hongsw/orca-plugins-elixir.git --approve <fingerprint>
+orca plugin install hongsw.elixir
+```
+
 Orca refuses to install bytes that differ from the release pinned in `orca-catalog.json`, so
-every install matches a reviewed commit of this repository. The upstream `stablyai` plugins are
-still listed here for easy merging, but Orca installs plugins under the reserved `stablyai`
-publisher only from Orca's official catalog; install those from there.
+every install matches a reviewed commit of this repository.
+
+Orca accepts plugins under the reserved `stablyai` publisher only from its official catalog, and
+refuses a whole catalog that lists them. So `orca-catalog.json` here lists only this fork's
+plugins. Upstream's plugins, assets and scripts stay in the tree unchanged so upstream merges
+stay simple; install them from Orca's official catalog. When merging upstream, keep this fork's
+`orca-catalog.json`, `orca-marketplace.json` and `legacy-v1-only.json`.
 
 ### Releasing an Elixir plugin
 
 The workflow is upstream's (see [CONTRIBUTING.md](CONTRIBUTING.md)), with this fork's URL:
 plugins in `plugins/` whose catalog `source.url` is
 `https://github.com/hongsw/orca-plugins-elixir.git` are released from this repository.
-`scripts/release-entry.mjs` accepts both that URL and upstream's.
+`scripts/release-entry.mjs` accepts both that URL and upstream's, and skips upstream's
+`stablyai` plugin directories; `scripts/check-catalog.mjs` skips upstream's `assets/orca-*`
+images.
 
 ---
 
